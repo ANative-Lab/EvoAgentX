@@ -101,6 +101,21 @@ Details:
 Environment:
 - Requires `BFL_API_KEY`.
 
+### MiniMaxSubjectReferenceToolkit
+
+Set `MINIMAX_API_KEY` or pass `api_key` to the toolkit. Use `region="cn"` for a mainland China key.
+
+```python
+from evoagentx.tools import MiniMaxSubjectReferenceToolkit
+
+toolkit = MiniMaxSubjectReferenceToolkit(save_path="./portraits")
+generate = toolkit.get_tool("minimax_subject_reference")
+result = generate(prompt="A watercolor portrait", input_image="https://example.org/portrait.jpg")
+```
+
+The reference can be a public image URL or a base64 JPEG or PNG data URL.
+The generated image is saved through the toolkit's storage handler. Its filename is returned in `results`.
+
 ## I/O and Return Contracts
 
 - All tools use the storage handler architecture:

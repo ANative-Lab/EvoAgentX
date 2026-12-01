@@ -23,6 +23,7 @@ from .image_tools.openai_image_tools.toolkit import OpenAIImageToolkit
 from .image_tools.openrouter_image_tools.image_analysis import ImageAnalysisTool as OpenRouterImageAnalysisTool
 from .image_tools.openrouter_image_tools.image_generation import OpenRouterImageGenerationEditTool
 from .image_tools.openrouter_image_tools.toolkit import OpenRouterImageToolkit
+from .image_tools.minimax_image_tools.subject_reference import MiniMaxSubjectReferenceToolkit
 from .cmd_toolkit import CMDToolkit
 from .rss_feed import RSSToolkit
 from .file_tool import FileToolkit
@@ -64,6 +65,7 @@ __all__ = [
     "OpenRouterImageAnalysisTool",
     "OpenRouterImageGenerationEditTool",
     "OpenRouterImageToolkit",
+    "MiniMaxSubjectReferenceToolkit",
     "CMDToolkit",
     "RSSToolkit",
     "FileToolkit",
