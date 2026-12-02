@@ -57,6 +57,7 @@ By the end of this tutorial, you'll understand how to leverage these tools in yo
 | [DDGSSearchToolkit](#34-ddgssearchtoolkit) | Search using DDGS with multiple backends and privacy-focused results | [evoagentx/tools/search_ddgs.py](../../evoagentx/tools/search_ddgs.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
 | [SerpAPIToolkit](#35-serpapitoolkit) | Multi-engine search via SerpAPI (Google/Bing/Baidu/Yahoo/DDG) with optional content scraping. Requires SERPAPI_KEY. | [evoagentx/tools/search_serpapi.py](../../evoagentx/tools/search_serpapi.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
 | [SerperAPIToolkit](#36-serperapitoolkit) | Google search via SerperAPI with content extraction. Requires SERPERAPI_KEY. | [evoagentx/tools/search_serperapi.py](../../evoagentx/tools/search_serperapi.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
+| [FirecrawlSearchToolkit](#313-firecrawlsearchtoolkit) | Web and news search via Firecrawl, with optional full-page Markdown for each result. Requires FIRECRAWL_API_KEY. | [evoagentx/tools/search_firecrawl.py](../../evoagentx/tools/search_firecrawl.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
 | [RequestToolkit](#37-requesttoolkit) | General HTTP client (GET/POST/PUT/DELETE) with params, form, JSON, headers, raw/processed response, and optional save to file. | [evoagentx/tools/request.py](../../evoagentx/tools/request.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
 | [ArxivToolkit](#38-arxivtoolkit) | Search arXiv for research papers (title, authors, abstract, links/categories). | [evoagentx/tools/request_arxiv.py](../../evoagentx/tools/request_arxiv.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
 | [RSSToolkit](#39-rsstoolkit) | Fetch RSS feeds (with optional webpage content extraction) and validate feeds. | [evoagentx/tools/rss_feed.py](../../evoagentx/tools/rss_feed.py) | [examples/tools/tools_search.py](../../examples/tools/tools_search.py) |
@@ -441,6 +442,7 @@ EvoAgentX provides comprehensive search and request toolkits to retrieve informa
 7. **RequestToolkit**: Perform HTTP operations (GET, POST, PUT, DELETE)
 8. **ArxivToolkit**: Search for research papers
 9. **RSSToolkit**: Fetch and validate RSS feeds
+10. **FirecrawlSearchToolkit**: Web and news search via Firecrawl
 
 ### 3.1 WikipediaSearchToolkit
 
@@ -1736,6 +1738,7 @@ The search and request tools in EvoAgentX provide comprehensive access to inform
 | **DDGSSearchToolkit** | DDGS search | ❌ | Privacy-conscious applications |
 | **SerpAPIToolkit** | Multi-engine search | ✅ | Comprehensive, multi-source results |
 | **SerperAPIToolkit** | Google search alternative | ✅ | Google results with content extraction |
+| **FirecrawlSearchToolkit** | Web and news search | ✅ | Search results with full-page Markdown |
 | **RequestToolkit** | HTTP operations | ❌ | API interactions, web scraping |
 | **ArxivToolkit** | Research papers | ❌ | Academic research, scientific content |
 | **RSSToolkit** | News and updates | ❌ | Real-time information, monitoring |
@@ -2265,6 +2268,92 @@ Common errors are surfaced with clear messages:
 - **Attachment Not Found**: File not located or already removed
 - **Network Issues**: Automatic retry and connection management
 - **Permission Errors**: Graceful handling of access restrictions
+
+
+### 3.13 FirecrawlSearchToolkit
+
+**The FirecrawlSearchToolkit searches the web and news through the Firecrawl [search API](https://docs.firecrawl.dev/api-reference/endpoint/search?utm_source=evoagentx&utm_medium=integration). Each result comes with a title, URL and snippet, and it can also return the full page as Markdown, so agents can read the sources without a separate scraping step.**
+
+#### 3.13.1 Setup
+
+```python
+from evoagentx.tools import FirecrawlSearchToolkit
+
+# Initialize with custom parameters
+toolkit = FirecrawlSearchToolkit(
+    num_search_pages=3,
+    max_content_words=300,
+    sources=["web"],        # "web" and/or "news"
+    scrape_content=True     # Return full page markdown for each result
+)
+```
+
+#### 3.13.2 Available Methods
+
+The `FirecrawlSearchToolkit` provides the following callable tool:
+
+##### Tool: firecrawl_search
+
+**Description**: Searches the web and news using Firecrawl, with optional full-page Markdown for each result.
+
+**Usage Example**:
+```python
+# Get the search tool
+search_tool = toolkit.get_tool("firecrawl_search")
+
+# Search the web and news from the past week
+results = search_tool(
+    query="multi-agent workflow optimization",
+    num_search_pages=3,
+    max_content_words=300,
+    sources="web,news",
+    tbs="qdr:w"
+)
+
+# Process the results
+for i, result in enumerate(results.get("results", [])):
+    print(f"Result {i+1} ({result['type']}): {result['title']}")
+    print(f"URL: {result['url']}")
+    print(f"Content: {result['content'][:150]}...")
+```
+
+**Return Type**: `dict`
+
+**Sample Return**:
+```python
+{
+    "results": [
+        {
+            "title": "Optimizing Multi-Agent Workflows",
+            "content": "# Optimizing Multi-Agent Workflows\n\nThis article walks through...",
+            "url": "https://example.com/multi-agent-workflows",
+            "type": "web"
+        },
+        {
+            "title": "New Framework for Agentic Workflows Released",
+            "content": "Researchers released a framework that...",
+            "url": "https://example.com/news/agentic-workflows",
+            "type": "news",
+            "date": "2 days ago"
+        }
+    ],
+    "error": None
+}
+```
+
+#### 3.13.3 Setup Hints
+
+- **API Requirements**: This toolkit requires a Firecrawl API key, which you can create in the [Firecrawl dashboard](https://www.firecrawl.dev/app/api-keys?utm_source=evoagentx&utm_medium=integration). Set it in your environment:
+  ```python
+  # In your .env file or environment variables
+  FIRECRAWL_API_KEY=your_firecrawl_api_key_here
+  ```
+
+- **Full Page Content**: Set `scrape_content=True` to get each result as Markdown instead of a short snippet. This uses more Firecrawl credits per search, so leave it off when snippets are enough.
+
+- **Sources and Freshness**: Use `sources` to search `web`, `news` or both, `location` for localized results, and `tbs` (for example `qdr:d` or `qdr:w`) to limit results to a recent time range.
+
+- **Self-Hosted Firecrawl**: Set `FIRECRAWL_API_URL` to point the toolkit at a self-hosted Firecrawl instance.
 
 
 ## 4. FileSystem Tools
