@@ -11,6 +11,7 @@ This module provides comprehensive examples for:
 - SerpAPIToolkit: Multi-engine search (Google, Bing, Baidu, Yahoo, DuckDuckGo)
 - SerperAPIToolkit: Google search via SerperAPI
 - ExaSearchToolkit: Search using Exa AI (requires EXA_API_KEY)
+- FirecrawlSearchToolkit: Web and news search via Firecrawl (requires FIRECRAWL_API_KEY)
 - RequestToolkit: Perform HTTP operations (GET, POST, PUT, DELETE)
 - ArxivToolkit: Search for research papers
 - RSSToolkit: Fetch and validate RSS feeds
@@ -42,6 +43,7 @@ from evoagentx.tools import (
     ResearchToolkit,
 )
 from evoagentx.tools.search_exa import ExaSearchToolkit
+from evoagentx.tools.search_firecrawl import FirecrawlSearchToolkit
 from evoagentx.tools.research_tools import (
     ArxivPaperSearchTool,
     PaperSearchTool,
@@ -369,6 +371,52 @@ def run_exa_search_example():
 
     except Exception as e:
         print(f"Error running Exa search: {str(e)}")
+
+
+def run_firecrawl_search_example():
+    """Example using FirecrawlSearchToolkit (requires FIRECRAWL_API_KEY)."""
+    print("\n===== FIRECRAWL SEARCH TOOL EXAMPLE =====\n")
+
+    if not os.getenv("FIRECRAWL_API_KEY"):
+        print("❌ FIRECRAWL_API_KEY not found in environment variables")
+        print("To test Firecrawl search, set your API key:")
+        print("export FIRECRAWL_API_KEY='your-firecrawl-api-key-here'")
+        print("Get your key from: https://www.firecrawl.dev/app/api-keys?utm_source=evoagentx&utm_medium=integration")
+        return
+
+    try:
+        toolkit = FirecrawlSearchToolkit(num_search_pages=3, max_content_words=120)
+        firecrawl_search = toolkit.get_tool("firecrawl_search")
+        print("✓ FirecrawlSearchToolkit initialized")
+
+        query = "artificial intelligence agent architecture"
+        print(f"Searching for '{query}' with full page content...")
+
+        result = firecrawl_search(
+            query=query,
+            num_search_pages=3,
+            max_content_words=120,
+            sources="web",
+            scrape_content=True,
+        )
+
+        if result.get("error"):
+            print(f"❌ Error: {result['error']}")
+        else:
+            results = result.get("results", [])
+            print(f"✓ Returned {len(results)} results")
+            for i, item in enumerate(results, start=1):
+                print(f"\nResult {i}: {item.get('title', 'No Title')}")
+                print(f"  URL: {item.get('url', '')}")
+                content = item.get("content")
+                if content:
+                    print(f"  Content: {content[:200]}...")
+                print("-" * 30)
+
+        print("\n✓ FirecrawlSearchToolkit test completed")
+
+    except Exception as e:
+        print(f"Error running Firecrawl search: {str(e)}")
 
 
 def run_request_tool_example():
@@ -733,6 +781,9 @@ def main():
 
     # # Run Exa search example (requires EXA_API_KEY)
     # run_exa_search_example()
+
+    # # Run Firecrawl search example (requires FIRECRAWL_API_KEY)
+    # run_firecrawl_search_example()
 
     # # Run Request tool example
     # run_request_tool_example()
