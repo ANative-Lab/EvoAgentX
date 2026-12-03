@@ -11,6 +11,7 @@ This module provides comprehensive examples for:
 - SerpAPIToolkit: Multi-engine search (Google, Bing, Baidu, Yahoo, DuckDuckGo)
 - SerperAPIToolkit: Google search via SerperAPI
 - ExaSearchToolkit: Search using Exa AI (requires EXA_API_KEY)
+- SpecStreamSearchToolkit: Web search using SpecStream (requires SPECSTREAM_API_KEY)
 - RequestToolkit: Perform HTTP operations (GET, POST, PUT, DELETE)
 - ArxivToolkit: Search for research papers
 - RSSToolkit: Fetch and validate RSS feeds
@@ -42,6 +43,7 @@ from evoagentx.tools import (
     ResearchToolkit,
 )
 from evoagentx.tools.search_exa import ExaSearchToolkit
+from evoagentx.tools.search_specstream import SpecStreamSearchToolkit
 from evoagentx.tools.research_tools import (
     ArxivPaperSearchTool,
     PaperSearchTool,
@@ -369,6 +371,44 @@ def run_exa_search_example():
 
     except Exception as e:
         print(f"Error running Exa search: {str(e)}")
+
+
+def run_specstream_search_example():
+    """Example using SpecStreamSearchToolkit (requires SPECSTREAM_API_KEY)."""
+    print("\n===== SPECSTREAM SEARCH TOOL EXAMPLE =====\n")
+
+    if not os.getenv("SPECSTREAM_API_KEY"):
+        print("❌ SPECSTREAM_API_KEY not found in environment variables")
+        print("To test SpecStream search, set your API key:")
+        print("export SPECSTREAM_API_KEY='your-specstream-api-key-here'")
+        print("Get your key from: https://specstream.ai/")
+        return
+
+    try:
+        toolkit = SpecStreamSearchToolkit(num_search_pages=3, max_content_words=120)
+        specstream_search = toolkit.get_tool("specstream_search")
+
+        query = "artificial intelligence agent architecture"
+        print(f"Searching for '{query}'...")
+        result = specstream_search(query=query)
+
+        if result.get("error"):
+            print(f"❌ Error: {result['error']}")
+        else:
+            results = result.get("results", [])
+            print(f"✓ Returned {len(results)} results")
+            for i, item in enumerate(results, start=1):
+                print(f"\nResult {i}: {item.get('title', 'No Title')}")
+                print(f"  URL: {item.get('url', '')}")
+                content = item.get("content")
+                if content:
+                    print(f"  Content: {content[:200]}...")
+                print("-" * 30)
+
+        print("\n✓ SpecStreamSearchToolkit test completed")
+
+    except Exception as e:
+        print(f"Error running SpecStream search: {str(e)}")
 
 
 def run_request_tool_example():
@@ -733,6 +773,9 @@ def main():
 
     # # Run Exa search example (requires EXA_API_KEY)
     # run_exa_search_example()
+
+    # # Run SpecStream search example (requires SPECSTREAM_API_KEY)
+    # run_specstream_search_example()
 
     # # Run Request tool example
     # run_request_tool_example()
