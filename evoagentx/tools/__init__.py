@@ -28,6 +28,7 @@ from .rss_feed import RSSToolkit
 from .file_tool import FileToolkit
 from .search_serperapi import SerperAPIToolkit
 from .search_serpapi import SerpAPIToolkit
+from .search_context import ContextSearchToolkit
 from .search_exa import ExaSearchToolkit
 
 try:
@@ -69,6 +70,7 @@ __all__ = [
     "FileToolkit",
     "SerperAPIToolkit",
     "SerpAPIToolkit",
+    "ContextSearchToolkit",
     "ExaSearchToolkit",
     "ResearchToolkit",
 ]
