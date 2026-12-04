@@ -319,6 +319,7 @@ EvoAgentX 提供了一整套功能全面的 **内置工具**，支持智能体�
 | DDGSSearchToolkit | 使用 DDGS 进行搜索，支持多种后端，结果更注重隐私。 | [link](evoagentx/tools/search_ddgs.py) | [link](examples/tools/tools_search.py) |
 | SerpAPIToolkit | 通过 SerpAPI 提供多引擎搜索（Google/Bing/Baidu/Yahoo/DDG），支持内容抓取。需要 SERPAPI_KEY。 | [link](evoagentx/tools/search_serpapi.py) | [link](examples/tools/tools_search.py) |
 | SerperAPIToolkit | 使用 SerperAPI 进行 Google 搜索并提取内容。需要 SERPERAPI_KEY。 | [link](evoagentx/tools/search_serperapi.py) | [link](examples/tools/tools_search.py) |
+| ContextSearchToolkit | 通过 Context.dev 搜索网页并返回 Highlights。需要 CONTEXT_DEV_API_KEY。 | [link](evoagentx/tools/search_context.py) | [link](examples/tools/context_search.py) |
 | RequestToolkit | 通用 HTTP 客户端（GET/POST/PUT/DELETE），支持参数、表单、JSON、Headers、原始/处理响应，可选保存到文件。 | [link](evoagentx/tools/request.py) | [link](examples/tools/tools_search.py) |
 | ArxivToolkit | 检索 arXiv 研究论文（标题、作者、摘要、链接/类别）。 | [link](evoagentx/tools/request_arxiv.py) | [link](examples/tools/tools_search.py) |
 | RSSToolkit | 抓取 RSS 源（可选网页内容提取）并验证 feed。 | [link](evoagentx/tools/rss_feed.py) | [link](examples/tools/tools_search.py) |
