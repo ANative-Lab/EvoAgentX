@@ -64,6 +64,8 @@ response = llm.generate(
 )
 ```
 
+使用 MiniMax M4 时，可设置环境变量 `MINIMAX_API_KEY` 并传入 `LiteLLMConfig(model="minimax/MiniMax-M4")`。也可以通过 `api_key` 为单个实例指定密钥，通过 `api_base` 选择对应区域的 OpenAI 兼容接口。
+
 ### SiliconFlowLLM
 
 SiliconFlowLLM 是 [SiliconFlow 平台](https://www.siliconflow.com/) 上托管模型的适配器，该平台通过 OpenAI 兼容的 API 提供对开源和专有模型的访问。它使您能够通过使用 SiliconFlow 平台的命名约定指定模型名称来集成 Qwen、DeepSeek 或 Mixtral 等模型。
