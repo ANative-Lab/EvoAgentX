@@ -65,6 +65,8 @@ response = llm.generate(
 )
 ```
 
+For MiniMax M4, set `MINIMAX_API_KEY` and use `LiteLLMConfig(model="minimax/MiniMax-M4")`. You can also pass an instance-specific `api_key` and use `api_base` to select a regional OpenAI-compatible endpoint.
+
 ### SiliconFlowLLM
 
 SiliconFlowLLM is an adapter for models hosted on the [SiliconFlow platform](https://www.siliconflow.com/), which offers access to both open-source and proprietary models via an OpenAI-compatible API. It enables you to integrate models like Qwen, DeepSeek, or Mixtral by specifying their names using the SiliconFlow platform's naming conventions.

@@ -50,6 +50,10 @@ class LiteLLM(OpenAILLM):
                 os.environ["AZURE_API_BASE"] = self.config.azure_endpoint
                 if self.config.api_version:
                     os.environ["AZURE_API_VERSION"] = self.config.api_version
+            elif company == "minimax":
+                self.api_key = self.api_key or os.getenv("MINIMAX_API_KEY")
+                if not self.api_key:
+                    raise ValueError("Set api_key in LiteLLMConfig or MINIMAX_API_KEY for MiniMax models.")
             elif company == "deepseek":
                 if not self.config.deepseek_key:
                     raise ValueError("DeepSeek API key is required for DeepSeek models. You should set `deepseek_key` in LiteLLMConfig")
@@ -98,11 +102,9 @@ class LiteLLM(OpenAILLM):
         return not bool(self.config.is_local)
 
     def _apply_provider_params(self, completion_params: dict) -> dict:
-        """Inject provider-specific routing parameters (local / Azure) into the
-        LiteLLM completion params. OpenAI and the remaining providers are routed
-        purely through the environment variables set in ``init_model``."""
+        """Inject per-request credentials and endpoints for providers that need them."""
         company = infer_litellm_company_from_model(self.model)
-        if self.config.is_local or company == "local":  # route local model through its api_base
+        if self.config.is_local or company in {"local", "minimax"}:
             completion_params["api_base"] = self.api_base
             completion_params["api_key"] = self.api_key
         elif company == "azure":  # Add Azure OpenAI specific parameters
