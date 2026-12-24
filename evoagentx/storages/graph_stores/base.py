@@ -7,6 +7,7 @@ from llama_index.core.graph_stores.simple import GraphStore
 
 class GraphStoreType(str, Enum):
     NEO4J = "neo4j"
+    HYDRADB = "hydradb"
 
 class GraphStoreBase(ABC):
     """Base interface for graph stores."""
