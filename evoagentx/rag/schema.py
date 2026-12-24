@@ -592,7 +592,11 @@ class Corpus(BaseModule):
 
     def filter_by_similarity(self, threshold: float) -> List[Union[TextChunk, ImageChunk]]:
         """Filter chunks by similarity score."""
-        return [chunk for chunk in self.chunks if chunk.metadata.similarity_score and chunk.metadata.similarity_score >= threshold]
+        return [
+            chunk for chunk in self.chunks
+            if chunk.metadata.similarity_score is not None
+            and chunk.metadata.similarity_score >= threshold
+        ]
 
     def sort_by_similarity(self, reverse: bool = True) -> List[Union[TextChunk, ImageChunk]]:
         """Sort chunks by similarity score (descending by default)."""
