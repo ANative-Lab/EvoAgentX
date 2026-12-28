@@ -49,6 +49,18 @@ class OpenAILLMConfig(LLMConfig):
     modalities: Optional[List] = Field(default=None, description="Output types that you would like the model to generate for this request. Most models are capable of generating text, which is the default: [\"text\"]")
     response_format: Optional[Union[BaseModel, dict]] = Field(default=None, description=" An object specifying the format that the model must output.")
 
+
+class XinduConfig(OpenAILLMConfig):
+    """OpenAI-compatible generation settings and a dedicated Xindu API key."""
+
+    llm_type: str = "XinduLLM"
+    xindu_key: str | None = Field(default=None, repr=False, description="Xindu API key")
+
+    def __str__(self):
+        """Return the selected model name."""
+        return self.model
+
+
 # ==== Azure OpenAI Configuration ====
 class AzureOpenAIConfig(LLMConfig):
     llm_type: str = "AzureOpenAILLM"

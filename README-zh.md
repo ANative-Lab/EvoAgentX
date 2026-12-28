@@ -58,7 +58,7 @@ EvoAgentX 是一个开源框架，用于**构建、评估和进化基于大语�
   智能体不仅能执行任务，还能学习。EvoAgentX 使用自进化算法不断改进工作流。  
 
 - 🧩 **即插即用的模型兼容性**  
-  可轻松集成 [OpenAI](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/openai_model.py)、[qwen](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/aliyun_model.py) 等主流模型，也可通过 [LiteLLM](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/litellm_model.py)、[siliconflow](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/siliconflow_model.py)、[openrouter](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/openrouter_model.py) 接入 Claude、Deepseek、kimi 等热门模型。若希望在本地部署 LLM，可尝试使用 LiteLLM。  
+  可轻松集成 [OpenAI](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/openai_model.py)、[qwen](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/aliyun_model.py) 等主流模型，也可通过 [LiteLLM](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/litellm_model.py)、[siliconflow](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/siliconflow_model.py)、[openrouter](https://github.com/EvoAgentX/EvoAgentX/blob/main/evoagentx/models/openrouter_model.py)、[星渡 Xindu](docs/zh/modules/llm.md#xindullm) 接入 Claude、Deepseek、kimi 等热门模型。若希望在本地部署 LLM，可尝试使用 LiteLLM。
 
 - 🧰 **丰富的内置工具**  
   EvoAgentX 提供一整套内置工具，赋能智能体与真实世界环境交互。  
