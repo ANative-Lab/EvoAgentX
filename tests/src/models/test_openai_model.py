@@ -1,14 +1,16 @@
 import pytest
 
-from evoagentx.models import OpenAILLMConfig, OpenAILLM, LLMOutputParser
+from evoagentx.models import LLMOutputParser, OpenAILLM, OpenAILLMConfig
 from evoagentx.models.model_utils import cost_manager
-
 from tests.src.models.mock_response import (
+    AsyncChunkIterator,
+    get_openai_stream_chunks,
+    get_openai_tool_call_chunks,
+    mock_async_openai_create,
+    mock_async_openai_tool_call_create,
     mock_openai_completions_create,
     mock_openai_stream_completions_create,
     mock_openai_tool_call_create,
-    mock_async_openai_create,
-    mock_async_openai_tool_call_create,
 )
 
 OPENAI_MODEL = "gpt-4o-mini"
@@ -197,6 +199,32 @@ def test_stream_with_include_usage(mocker):
     assert isinstance(out, LLMOutputParser)
     assert out.content == "Paris"
     _assert_cost_updated()
+
+
+def test_stream_options_follow_per_call_override():
+    """Disabling streaming for one call must not affect later streamed requests."""
+    llm = _make_llm(stream=True, stream_options={"include_usage": False})
+    assert "stream_options" not in llm.get_completion_params(stream=False)
+    assert llm.get_completion_params()["stream_options"] == {"include_usage": False}
+
+
+@pytest.mark.parametrize("use_async", [False, True])
+async def test_stream_keeps_choices_separate(use_async):
+    """Return choice zero even when other choices arrive first or share a chunk."""
+    llm = _make_llm(stream=True, n=2)
+    text, usage = get_openai_stream_chunks()
+    name, args, _ = get_openai_tool_call_chunks()
+    name.choices[0].index = args.choices[0].index = 1
+    name.choices.append(text.choices[0])
+    chunks = [name, args, usage]
+
+    if use_async:
+        output = await llm.get_stream_output_async(AsyncChunkIterator(chunks))
+    else:
+        output = llm.get_stream_output(iter(chunks), output_response=False)
+
+    assert output == "Paris"
+    assert cost_manager.total_tokens[OPENAI_MODEL] == 23
 
 
 # ---------------------------------------------------------------------------

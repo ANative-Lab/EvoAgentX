@@ -103,7 +103,16 @@ class OpenAILLM(BaseLLM):
             stream_options = dict(completion_params.get("stream_options") or {})
             stream_options.setdefault("include_usage", True)
             completion_params["stream_options"] = stream_options
+        else:
+            completion_params.pop("stream_options", None)
         return completion_params
+
+    @staticmethod
+    def _first_choice_delta(chunk: ChatCompletionChunk):
+        """Keep text and tools from choice zero when choices are interleaved."""
+        return next(
+            (choice.delta for choice in chunk.choices if choice.index == 0), None
+        )
 
     def get_stream_output(self, response: Stream, output_response: bool=True) -> str:
         """
@@ -122,9 +131,9 @@ class OpenAILLM(BaseLLM):
         for chunk in response:
             if getattr(chunk, "usage", None) is not None:
                 usage_chunk = chunk
-            if not chunk.choices:
+            delta = self._first_choice_delta(chunk)
+            if delta is None:
                 continue
-            delta = chunk.choices[0].delta
             if delta.content:
                 if output_response:
                     print(delta.content, end="", flush=True)
@@ -163,9 +172,9 @@ class OpenAILLM(BaseLLM):
         async for chunk in response:
             if getattr(chunk, "usage", None) is not None:
                 usage_chunk = chunk
-            if not chunk.choices:
+            delta = self._first_choice_delta(chunk)
+            if delta is None:
                 continue
-            delta = chunk.choices[0].delta
             if delta.content:
                 if output_response:
                     print(delta.content, end="", flush=True)
