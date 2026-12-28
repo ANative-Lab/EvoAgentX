@@ -123,6 +123,22 @@ response = llm.generate(
 )
 ```
 
+### XinduLLM
+
+`XinduLLM` uses the OpenAI-compatible Chat Completions API. [Get an API key](https://xindu.xyz), set `XINDU_API_KEY`, and choose a model available to that key.
+
+```python
+import os
+
+from evoagentx.models import XinduConfig, XinduLLM
+
+config = XinduConfig(model="claude-opus-5-6", xindu_key=os.environ["XINDU_API_KEY"])
+llm = XinduLLM(config=config)
+print(llm.generate(prompt="What is a workflow?").content)
+```
+
+EvoAgentX tracks token usage and records cost as zero. Check Xindu for actual charges.
+
 ### OpenRouterLLM
 
 OpenRouterLLM is an adapter for the [OpenRouter platform](https://openrouter.ai/), which provides access to a wide range of language models from various providers through a unified API. It supports models from providers like Anthropic, Google, Meta, Mistral AI, and more, all accessible through a single interface.

@@ -122,6 +122,22 @@ response = llm.generate(
 )
 ```
 
+### XinduLLM
+
+`XinduLLM` 使用兼容 OpenAI 的 Chat Completions 接口。请先[获取 API 密钥](https://xindu.xyz)，将其设为环境变量 `XINDU_API_KEY`，再选择该密钥可用的模型。
+
+```python
+import os
+
+from evoagentx.models import XinduConfig, XinduLLM
+
+config = XinduConfig(model="claude-opus-5-6", xindu_key=os.environ["XINDU_API_KEY"])
+llm = XinduLLM(config=config)
+print(llm.generate(prompt="什么是工作流？").content)
+```
+
+EvoAgentX 统计令牌用量，费用记为零。实际费用请以星渡账单为准。
+
 ### OpenRouterLLM
 
 OpenRouterLLM 是 [OpenRouter 平台](https://openrouter.ai/) 的适配器，该平台通过统一的 API 提供对各种提供商的语言模型的访问。它支持来自 Anthropic、Google、Meta、Mistral AI 等提供商的模型，所有这些都可以通过单一接口访问。
